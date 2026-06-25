@@ -1,14 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { interval } from 'rxjs';
-import { DEFAULT_TIMER } from './data';
+import { TIMER_TOKEN } from './timer-token';
 
 @Component({
   selector: 'timer',
   template: `
-    Timer running {{ timer() }}
+    Timer running {{ timerSig() }}
   `,
 })
 export class TimerComponent {
-  timer = toSignal(interval(DEFAULT_TIMER));
+  private timer = inject(TIMER_TOKEN);
+
+  timerSig = toSignal(interval(this.timer));
 }
