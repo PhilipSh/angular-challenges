@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
-import { DEFAULT_TIMER } from './data';
+import { Component, inject } from '@angular/core';
+import { TIMER_TOKEN } from './timer-token';
 import { TimerComponent } from './timer.component';
+
 @Component({
   selector: 'timer-container',
   imports: [TimerComponent],
@@ -16,5 +17,5 @@ import { TimerComponent } from './timer.component';
   },
 })
 export class TimerContainerComponent {
-  timer = DEFAULT_TIMER;
+  readonly timer = inject(TIMER_TOKEN);
 }

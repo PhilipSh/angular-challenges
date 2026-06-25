@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TimerContainerComponent } from './timer-container.component';
+import { TIMER_TOKEN } from './timer-token';
 
 @Component({
   selector: 'app-phone',
@@ -11,5 +12,11 @@ import { TimerContainerComponent } from './timer-container.component';
     </div>
     <timer-container />
   `,
+  providers: [
+    {
+      provide: TIMER_TOKEN,
+      useFactory: () => 2000,
+    },
+  ],
 })
 export default class PhoneComponent {}
