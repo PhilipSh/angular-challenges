@@ -3,9 +3,31 @@ import {
   ChangeDetectionStrategy,
   Component,
   contentChild,
+  Directive,
   input,
   TemplateRef,
 } from '@angular/core';
+
+export interface ListContext<T> {
+  $implicit: T;
+  appList: T;
+  index: number;
+}
+
+@Directive({
+  selector: 'ng-template[listTemplateContext]',
+  standalone: true,
+})
+export class ListTemplateContext<T> {
+  listTemplateContext = input.required<T[]>();
+
+  static ngTemplateContextGuard<T>(
+    dir: ListTemplateContext<T>,
+    ctx: unknown,
+  ): ctx is ListContext<T> {
+    return true;
+  }
+}
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector

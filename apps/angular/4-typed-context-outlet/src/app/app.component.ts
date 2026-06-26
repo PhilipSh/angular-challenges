@@ -1,25 +1,42 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ListComponent } from './list.component';
-import { PersonComponent } from './person.component';
+import { ListComponent, ListTemplateContext } from './list.component';
+import { PersonComponent, PersonTemplateContext } from './person.component';
 
 @Component({
-  imports: [PersonComponent, ListComponent],
+  imports: [
+    PersonComponent,
+    ListComponent,
+    PersonTemplateContext,
+    ListTemplateContext,
+  ],
   selector: 'app-root',
   template: `
     <person [person]="person">
-      <ng-template #personRef let-name let-age="age">
+      <ng-template #personRef personTemplateContext let-name let-age="age">
         {{ name }}: {{ age }}
       </ng-template>
     </person>
 
+    <br />
+
     <list [list]="students">
-      <ng-template #listRef let-student let-i="index">
+      <ng-template
+        #listRef
+        [listTemplateContext]="students"
+        let-student
+        let-i="index">
         {{ student.name }}: {{ student.age }} - {{ i }}
       </ng-template>
     </list>
 
+    <br />
+
     <list [list]="cities">
-      <ng-template #listRef let-city let-i="index">
+      <ng-template
+        #listRef
+        [listTemplateContext]="cities"
+        let-city
+        let-i="index">
         {{ city.name }}: {{ city.country }} - {{ i }}
       </ng-template>
     </list>

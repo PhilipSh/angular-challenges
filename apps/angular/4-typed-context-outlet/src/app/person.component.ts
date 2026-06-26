@@ -1,5 +1,29 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, contentChild, input, TemplateRef } from '@angular/core';
+import {
+  Component,
+  contentChild,
+  Directive,
+  input,
+  TemplateRef,
+} from '@angular/core';
+
+export interface PersonContext {
+  $implicit: string;
+  age: number;
+}
+
+@Directive({
+  selector: 'ng-template[personTemplateContext]',
+  standalone: true,
+})
+export class PersonTemplateContext {
+  static ngTemplateContextGuard(
+    dir: PersonTemplateContext,
+    ctx: unknown,
+  ): ctx is PersonContext {
+    return true;
+  }
+}
 
 @Component({
   imports: [NgTemplateOutlet],
