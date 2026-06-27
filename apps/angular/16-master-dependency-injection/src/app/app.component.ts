@@ -1,12 +1,34 @@
 import { TableComponent } from '@angular-challenges/shared/ui';
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Directive } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  inject,
+  input,
+  OnInit,
+} from '@angular/core';
 import { CurrencyPipe } from './currency.pipe';
 import { CurrencyService } from './currency.service';
 import { Product, products } from './product.model';
 
 interface ProductContext {
   $implicit: Product;
+}
+
+@Directive({
+  selector: '[currencyCode]',
+})
+export class CurrencyCodeDirective implements OnInit {
+  private currencyService = inject(CurrencyService);
+
+  currencyCode = input.required<string>();
+
+  ngOnInit(): void {
+    this.currencyService.patchState({
+      code: this.currencyCode(),
+    });
+  }
 }
 
 @Directive({
@@ -23,7 +45,13 @@ export class ProductDirective {
 }
 
 @Component({
-  imports: [TableComponent, CurrencyPipe, AsyncPipe, ProductDirective],
+  imports: [
+    TableComponent,
+    CurrencyPipe,
+    AsyncPipe,
+    ProductDirective,
+    CurrencyCodeDirective,
+  ],
   providers: [CurrencyService],
   selector: 'app-root',
   template: `
@@ -40,9 +68,15 @@ export class ProductDirective {
       <ng-template #body product let-product>
         <tr>
           <td>{{ product.name }}</td>
-          <td>{{ product.priceA | currency | async }}</td>
-          <td>{{ product.priceB | currency | async }}</td>
-          <td>{{ product.priceC | currency | async }}</td>
+          <td [currencyCode]="product.currencyCode">
+            {{ product.priceA | currency | async }}
+          </td>
+          <td [currencyCode]="product.currencyCode">
+            {{ product.priceB | currency | async }}
+          </td>
+          <td [currencyCode]="product.currencyCode">
+            {{ product.priceC | currency | async }}
+          </td>
         </tr>
       </ng-template>
     </table>
